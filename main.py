@@ -4,6 +4,7 @@ import threading
 import json
 
 client = get_connection()
+client.delete('lots')
 
 lot_list = {}
 
@@ -21,11 +22,13 @@ def main(page: ft.Page):
 
     def add_lot():
         lot_name = adding_field.value.strip()
-        lot_score = float(score_field.value.strip())
+        lot_score = score_field.value.strip()
         lot_status = 'Created'
 
         if not lot_name or not lot_score:
             return
+
+        lot_score = float(lot_score)
 
         lot_key = f"lot:{lot_name}"
         lot_list[lot_key] = [lot_score, lot_status]
